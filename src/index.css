@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: 262 83.3% 57.8%;
+  --primary-foreground: 210 20% 98%;
+  --secondary: 187 95% 28.2%;
+  --secondary-foreground: 210 20% 98%;
+}
+
+@layer base {
+  body {
+    @apply antialiased bg-gray-50;
+    font-family: 'Inter', sans-serif;
+  }
+}
