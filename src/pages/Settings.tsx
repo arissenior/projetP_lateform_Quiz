@@ -1,4 +1,3 @@
-import React from 'react';
 import { useQueue } from '../store/queueStore';
 
 const Settings = () => {

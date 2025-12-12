@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useQueue } from '../store/queueStore';
-import { PlusCircle, UserPlus, Bell, SkipForward } from 'lucide-react';
+import { UserPlus, Bell, SkipForward } from 'lucide-react';
 
 const ManageQueue = () => {
   const { queue, addToQueue, removeFromQueue, callNext } = useQueue();

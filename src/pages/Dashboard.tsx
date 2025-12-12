@@ -1,4 +1,3 @@
-import React from 'react';
 import { Users, Clock, CheckCircle, AlertCircle } from 'lucide-react';
 import { useQueue } from '../store/queueStore';
 
@@ -64,7 +63,7 @@ const Dashboard = () => {
           <h2 className="text-lg font-semibold text-gray-900 mb-4">Current Queue</h2>
           {queue.length > 0 ? (
             <div className="divide-y">
-              {queue.map((ticket, index) => (
+              {queue.map((ticket) => (
                 <div key={ticket.id} className="py-4 flex items-center justify-between">
                   <div>
                     <span className="text-sm font-medium text-gray-900">

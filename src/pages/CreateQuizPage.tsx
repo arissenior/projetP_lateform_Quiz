@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuizzes } from '../hooks/useQuizzes';
 import { useAuth } from '../contexts/AuthContext';
@@ -9,7 +9,6 @@ const CreateQuizPage: React.FC = () => {
   const { createQuiz, addQuestionToQuiz } = useQuizzes();
   const { user, isAuthenticated } = useAuth();
   const navigate = useNavigate();
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Redirect if not authenticated or not a creator/admin
   if (!isAuthenticated || (user && user.role !== 'creator' && user.role !== 'admin')) {
@@ -33,8 +32,6 @@ const CreateQuizPage: React.FC = () => {
     quizData: Omit<Quiz, 'id' | 'createdAt' | 'updatedAt' | 'playCount' | 'averageScore' | 'questionsCount'>,
     questions: Omit<Question, 'id' | 'quizId'>[]
   ) => {
-    setIsSubmitting(true);
-    
     try {
       // Create the quiz first
       const newQuiz = await createQuiz(quizData);
@@ -48,7 +45,6 @@ const CreateQuizPage: React.FC = () => {
       navigate(`/quiz/${newQuiz.id}`);
     } catch (error) {
       console.error('Error creating quiz:', error);
-      setIsSubmitting(false);
     }
   };
 

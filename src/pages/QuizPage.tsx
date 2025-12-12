@@ -211,14 +211,6 @@ const QuizPage: React.FC = () => {
                 </div>
                 <p className="text-2xl font-semibold text-green-700">{result.correctAnswers} / {result.totalQuestions}</p>
               </div>
-                  primary: {
-          DEFAULT: 'hsl(262 83.3% 57.8%)',
-          foreground: 'hsl(210 20% 98%)',
-        },
-        secondary: {
-          DEFAULT: 'hsl(187 95% 28.2%)',
-          foreground: 'hsl(210 20% 98%)',
-        },
               <div className="p-4 bg-blue-50 rounded-lg border border-blue-100">
                 <div className="flex items-center mb-2">
                   <Award className="text-blue-500 mr-2" size={20} />
@@ -363,8 +355,8 @@ const QuizPage: React.FC = () => {
               {!isAuthenticated ? (
                 <div className="bg-yellow-50 border border-yellow-100 rounded p-4 mb-6">
                   <p className="text-yellow-800">
-                    You're not logged in. Your results won\'t be saved. 
-                    <a href="/login\" className=\"text-primary underline ml-1">Log in</a> to track your progress.
+                    You're not logged in. Your results won't be saved. 
+                    <a href="/login" className="text-primary underline ml-1">Log in</a> to track your progress.
                   </p>
                 </div>
               ) : null}
